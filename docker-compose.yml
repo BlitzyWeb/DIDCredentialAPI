@@ -1,0 +1,39 @@
+services:
+  did-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=didApi;Username=blitzy;Password=onpiin
+      Jwt__SigningKey: development-only-change-me-please-32-chars
+      Storage__Provider: Local
+      Storage__LocalPath: /app/storage
+    ports:
+      - "8080:8080"
+    volumes:
+      - did-api-storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: didApi
+      POSTGRES_USER: blitzy
+      POSTGRES_PASSWORD: onpiin
+    ports:
+      - "5432:5432"
+    volumes:
+      - did-api-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U didApi -d didApi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  did-api-storage:
+  did-api-postgres:

@@ -1,0 +1,23 @@
+## Build output
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+
+## Local runtime data and secrets
+storage/
+.env
+.dotnet-home/
+.appdata/
+.docx-render/
+
+## IDE files
+.vs/
+.vscode/
+*.user
+*.suo
+
+## Test output
+TestResults/
+coverage/
