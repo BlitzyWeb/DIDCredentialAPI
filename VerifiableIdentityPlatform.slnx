@@ -1,15 +1,6 @@
 <Solution>
-  <Folder Name="/src/" />
-  <Folder Name="/src/Api/">
-    <Project Path="src/Api/DID.Api.csproj" />
-  </Folder>
-  <Folder Name="/src/Application/">
-    <Project Path="src/Application/DID.Application.csproj" />
-  </Folder>
-  <Folder Name="/src/Domain/">
-    <Project Path="src/Domain/DID.Domain.csproj" />
-  </Folder>
-  <Folder Name="/src/Infrastructure/">
-    <Project Path="src/Infrastructure/DID.Infrastructure.csproj" />
-  </Folder>
+  <Project Path="Api/DID.Api.csproj" />
+  <Project Path="Application/DID.Application.csproj" />
+  <Project Path="Domain/DID.Domain.csproj" />
+  <Project Path="Infrastructure/DID.Infrastructure.csproj" />
 </Solution>

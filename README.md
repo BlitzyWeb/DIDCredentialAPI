@@ -5,20 +5,17 @@ System A is the business and identity platform in the Verifiable Identity Creden
 ## Projects
 
 ```text
-src/
-  Api/            ASP.NET Core REST API and middleware
-  Application/    DTOs, interfaces, validation, and use-case services
-  Domain/         Entities, enums, and value objects
-  Infrastructure/ EF Core, PostgreSQL, CBN adapter, walt.id adapter, auth, storage
-tests/
-  Unit/           Focused business-logic tests
+Api/            ASP.NET Core REST API and middleware
+Application/    DTOs, interfaces, validation, and use-case services
+Domain/         Entities, enums, and value objects
+Infrastructure/ EF Core, PostgreSQL, CBN adapter, walt.id adapter, auth, storage
 ```
 
 ## Run locally
 
 1. Copy `.env.example` to your environment and set the real CBN and System B values.
 2. Leave `ConnectionStrings:DefaultConnection` empty for the in-memory development database, or point it at PostgreSQL.
-3. Start the API with `dotnet run --project src/Api/DID.Api.csproj`.
+3. Start the API with `dotnet run --project Api/DID.Api.csproj`.
 4. Check `GET /health` and use the REST endpoints under `/api`.
 
 The CBN and System B adapters intentionally use configurable paths and tolerant response mapping. Their exact request/response contracts must be filled from the provider specifications selected for deployment; controllers do not call either provider directly.
